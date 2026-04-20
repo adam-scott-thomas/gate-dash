@@ -16,6 +16,7 @@ import urllib.error
 from http.server import HTTPServer, BaseHTTPRequestHandler
 
 import gate_dash.server as dash_server
+from maelstrom_gate import zone as _zone_from_mode
 
 # --- Mock gate-server ---
 
@@ -48,7 +49,7 @@ class MockGateHandler(BaseHTTPRequestHandler):
 
         elif self.path == "/v1/filter":
             mode = body.get("mode", 0.0)
-            zone = "normal" if mode <= 0.35 else "elevated" if mode <= 0.65 else "crisis"
+            zone = _zone_from_mode(mode)
             visible, suppressed = [], []
             for t in _mock_tools:
                 cls = t.get("execution_class", "read_only")
@@ -78,7 +79,7 @@ class MockGateHandler(BaseHTTPRequestHandler):
 
         elif self.path == "/v1/envelope":
             mode = body.get("mode", 0.0)
-            zone = "normal" if mode <= 0.35 else "elevated" if mode <= 0.65 else "crisis"
+            zone = _zone_from_mode(mode)
             exec_mode = {"normal": "standard", "elevated": "cautious", "crisis": "minimal"}[zone]
             max_calls = {"normal": 20, "elevated": 10, "crisis": 5}[zone]
             self._json(200, {
