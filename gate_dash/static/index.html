@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gate-dash — Maelstrom Gate Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>gate-dash</h1>
+    <div id="connection-status" class="status-dot disconnected" title="Gate server status"></div>
+    <span id="gate-url" class="subtitle"></span>
+  </header>
+
+  <main>
+    <!-- Mode Zone Panel -->
+    <section id="mode-panel" class="panel">
+      <h2>Mode Signal</h2>
+      <div class="mode-display">
+        <input type="range" id="mode-slider" min="0" max="1" step="0.01" value="0.1">
+        <div class="mode-readout">
+          <span id="mode-value" class="mode-num">0.10</span>
+          <span id="mode-zone" class="zone-badge zone-normal">normal</span>
+        </div>
+      </div>
+      <div class="zone-bar">
+        <div class="zone-segment zone-normal-bg" style="flex:0.35">normal</div>
+        <div class="zone-segment zone-elevated-bg" style="flex:0.30">elevated</div>
+        <div class="zone-segment zone-crisis-bg" style="flex:0.35">crisis</div>
+      </div>
+      <div id="mode-indicator" class="mode-indicator"></div>
+    </section>
+
+    <!-- Mode History -->
+    <section id="history-panel" class="panel">
+      <h2>Mode History <span id="history-count" class="count-badge">0</span></h2>
+      <div id="mode-sparkline" class="sparkline"></div>
+    </section>
+
+    <!-- Tools Panel -->
+    <section id="tools-panel" class="panel">
+      <h2>Tool Inventory</h2>
+      <div class="register-form">
+        <input type="text" id="reg-name" placeholder="Tool name..." class="input">
+        <select id="reg-class" class="input input-select">
+          <option value="read_only">read_only</option>
+          <option value="advisory">advisory</option>
+          <option value="external_action">external_action</option>
+          <option value="state_mutation">state_mutation</option>
+          <option value="high_impact">high_impact</option>
+        </select>
+        <button id="btn-register" class="btn btn-secondary">Register</button>
+      </div>
+      <div class="tool-actions">
+        <button id="btn-load-demo" class="btn btn-secondary">Load Demo Tools</button>
+        <button id="btn-filter" class="btn btn-primary">Filter at Current Mode</button>
+        <label class="auto-poll-label">
+          <input type="checkbox" id="auto-poll"> Auto-poll
+          <span id="poll-indicator" class="poll-dot"></span>
+        </label>
+      </div>
+      <div class="tool-columns">
+        <div class="tool-col">
+          <h3>Visible <span id="visible-count" class="count-badge">0</span></h3>
+          <div id="visible-list" class="tool-list"></div>
+        </div>
+        <div class="tool-col">
+          <h3>Suppressed <span id="suppressed-count" class="count-badge">0</span></h3>
+          <div id="suppressed-list" class="tool-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Validate Panel -->
+    <section id="validate-panel" class="panel">
+      <h2>Ingress Validation</h2>
+      <div class="validate-form">
+        <input type="text" id="validate-tool" placeholder="Tool name..." class="input">
+        <button id="btn-validate" class="btn btn-primary">Validate</button>
+      </div>
+      <div id="validate-result" class="result-box"></div>
+    </section>
+
+    <!-- Envelope Panel -->
+    <section id="envelope-panel" class="panel">
+      <h2>Authorization Envelope</h2>
+      <div class="envelope-form">
+        <input type="text" id="envelope-tool" placeholder="Tool name..." class="input">
+        <input type="text" id="envelope-context" placeholder="Context ID..." class="input">
+        <button id="btn-envelope" class="btn btn-primary">Build Envelope</button>
+      </div>
+      <div id="envelope-result" class="result-box"></div>
+      <div id="envelope-actions" class="envelope-actions" style="display:none">
+        <button id="btn-verify" class="btn btn-secondary">Verify</button>
+        <button id="btn-tamper" class="btn btn-danger">Tamper &amp; Verify</button>
+      </div>
+      <div id="verify-result" class="result-box"></div>
+    </section>
+
+    <!-- Thresholds Panel -->
+    <section id="thresholds-panel" class="panel">
+      <h2>Threshold Configuration</h2>
+      <div class="threshold-grid" id="threshold-grid">
+        <div class="threshold-row">
+          <label>external_action</label>
+          <input type="number" id="th-external" step="0.05" min="0" max="1" value="0.65" class="input input-sm">
+        </div>
+        <div class="threshold-row">
+          <label>state_mutation</label>
+          <input type="number" id="th-mutation" step="0.05" min="0" max="1" value="0.65" class="input input-sm">
+        </div>
+        <div class="threshold-row">
+          <label>high_impact</label>
+          <input type="number" id="th-impact" step="0.05" min="0" max="1" value="0.35" class="input input-sm">
+        </div>
+      </div>
+      <button id="btn-thresholds" class="btn btn-primary">Push Thresholds</button>
+      <div id="threshold-result" class="result-box"></div>
+    </section>
+    <!-- Event Log -->
+    <section id="log-panel" class="panel">
+      <h2>Event Log <span id="log-count" class="count-badge">0</span>
+        <button id="btn-clear-log" class="btn btn-secondary btn-xs">Clear</button>
+      </h2>
+      <div id="event-log" class="event-log"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>gate-dash v0.1.0 — zero-dependency Gate dashboard</span>
+    <span>Maelstrom Gate Ecosystem</span>
+  </footer>
+
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>

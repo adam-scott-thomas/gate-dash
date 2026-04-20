@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "gate-dash"
+version = "0.1.0"
+description = "Zero-dependency operational dashboard for Maelstrom Gate"
+readme = "README.md"
+requires-python = ">=3.10"
+# NO external dependencies — stdlib only
+
+[project.scripts]
+gate-dash = "gate_dash.__main__:main"
