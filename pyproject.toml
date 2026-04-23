@@ -1,11 +1,12 @@
 [build-system]
-requires = ["setuptools>=68.0"]
-build-backend = "setuptools.backends._legacy:_Backend"
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "gate-dash"
 version = "0.1.0"
 description = "Zero-dependency operational dashboard for Maelstrom Gate"
+license = {text = "Apache-2.0"}
 readme = "README.md"
 requires-python = ">=3.10"
 # Runtime: stdlib only (HTTP proxy to gate-server).
@@ -17,3 +18,7 @@ test = ["maelstrom-gate>=0.1.0", "pytest"]
 
 [project.scripts]
 gate-dash = "gate_dash.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["gate_dash*"]
+exclude = ["tests*", "examples*"]
