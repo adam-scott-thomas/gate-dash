@@ -14,7 +14,7 @@ requires-python = ">=3.10"
 # canonical zone() helper instead of reimplementing SPEC.md Section 5.
 
 [project.optional-dependencies]
-test = ["gate-keeper>=1.0.0", "pytest"]
+test = ["gatekeeper-one>=1.0.0", "pytest"]
 
 [project.scripts]
 gate-dash = "gate_dash.__main__:main"
