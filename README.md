@@ -4,7 +4,7 @@
 [![tests](https://img.shields.io/badge/tests-19_passing-brightgreen)]()
 [![license](https://img.shields.io/badge/license-Apache_2.0-green)]()
 
-> Zero-dependency operational dashboard for Maelstrom Gate.
+> Zero-dependency operational dashboard for Gatekeeper.
 
 Single-process HTTP proxy + static UI. Python 3.10 stdlib only — `http.server`,
 `urllib`, and bundled HTML/CSS/JS. Useful on air-gapped boxes, ops laptops, and
@@ -54,7 +54,7 @@ server.
 
 ## How it fits
 
-Layer 3 (observability) in [Maelstrom Gate](https://github.com/adam-scott-thomas/maelstrom-gate).
+Layer 3 (observability) in [Gatekeeper](https://github.com/adam-scott-thomas/gate-keeper).
 Pairs with `gate-server` or `gate-server-go`.
 
 ## License

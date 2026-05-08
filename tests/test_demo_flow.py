@@ -16,7 +16,7 @@ import urllib.error
 from http.server import HTTPServer, BaseHTTPRequestHandler
 
 import gate_dash.server as dash_server
-from maelstrom_gate import zone as _zone_from_mode
+from gatekeeper import zone as _zone_from_mode
 
 # --- Mock gate-server ---
 

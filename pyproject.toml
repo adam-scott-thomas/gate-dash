@@ -10,11 +10,11 @@ license = {text = "Apache-2.0"}
 readme = "README.md"
 requires-python = ">=3.10"
 # Runtime: stdlib only (HTTP proxy to gate-server).
-# Test extra pulls in maelstrom-gate so mock server fixtures share the
+# Test extra pulls in gate-keeper so mock server fixtures share the
 # canonical zone() helper instead of reimplementing SPEC.md Section 5.
 
 [project.optional-dependencies]
-test = ["maelstrom-gate>=0.1.0", "pytest"]
+test = ["gate-keeper>=1.0.0", "pytest"]
 
 [project.scripts]
 gate-dash = "gate_dash.__main__:main"

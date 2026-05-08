@@ -57,11 +57,11 @@ JSON for compliance ingestion.
 
 | Dimension | gate-dashboard | gate-dash |
 |-----------|---------------|-----------|
-| Dependencies | FastAPI, Uvicorn, httpx, Jinja2, maelstrom-gate, gate-policy | None (stdlib) |
+| Dependencies | FastAPI, Uvicorn, httpx, Jinja2, gate-keeper, gate-policy | None (stdlib) |
 | Architecture | Monolith (gate-core in-process) | Proxy (delegates to gate-server) |
 | Frontend | Jinja2 server-rendered | Vanilla JS SPA |
 | Install | pip install + dependencies | Just run |
-| Gate coupling | Tight (imports maelstrom_gate) | Loose (HTTP only) |
+| Gate coupling | Tight (imports gatekeeper) | Loose (HTTP only) |
 | Offline demo | Yes (simulates locally) | No (needs gate-server) |
 | Real-time | Not yet | Auto-poll with sparkline |
 

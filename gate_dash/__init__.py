@@ -1,4 +1,4 @@
-"""gate-dash — zero-dependency operational dashboard for Maelstrom Gate.
+"""gate-dash — zero-dependency operational dashboard for Gatekeeper.
 
 Connects to any running gate-server (Python or Go) and visualizes:
 - Mode zone (normal / elevated / crisis) with color transitions
